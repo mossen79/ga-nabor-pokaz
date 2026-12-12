@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G&A Cosmetics nabór dyrektorów regionalnych</title>
+<meta name="claude:search" content="Pokazowa strona rekrutacyjna marki japońskich kosmetyków z zielonej herbaty G&A Cosmetics. Dyrektor Generalna szuka dyrektorów regionalnych w 16 województwach. Czarny układ ze złotymi akcentami w klimacie spa, sekcje o marce, roli, regionach, procesie i formularz zgłoszenia. Landing page, strona naboru, makieta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Układ: szeroka kolumna 1160px, asymetryczne dwie szpalty, czerń i metaliczne złoto */
+  --paper:#000000;      /* czerń, tło */
+  --card:#0d0d0d;       /* powierzchnie */
+  --ink:#f7f5ef;        /* tekst */
+  --muted:#a6a6a6;      /* tekst pomocniczy */
+  --matcha:#d4af37;     /* złoto (dawny akcent drugi) */
+  --forest:#080808;     /* pasy */
+  --gold:#d4af37;       /* złoto, akcent główny */
+  --goldgrad:linear-gradient(135deg,#f6e08e 0%,#d4af37 42%,#9a771b 100%);
+  --line:#262626;       /* linie */
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,84px);letter-spacing:-.01em}
+h2{font-size:clamp(36px,4.4vw,56px)}
+h3{font-size:30px}
+p{margin:0}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.lead{font-size:22px;color:var(--muted);max-width:34em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* nagłówek */
+header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.brand b{font-family:var(--display);font-size:32px;font-weight:700;letter-spacing:.02em}
+.brand span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:16px;font-weight:500}
+nav a:hover{color:var(--gold)}
+.btn{display:inline-block;background:var(--goldgrad);color:#000;font-weight:700;font-size:18px;padding:16px 30px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-family:var(--body)}
+.btn:hover{filter:brightness(1.12)}
+.btn.small{padding:10px 20px;font-size:15px}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);filter:none}
+
+/* hero */
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
+.hero h1 em{font-style:italic;font-weight:500;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-top:24px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.sign{margin-top:36px;display:flex;gap:16px;align-items:center}
+.sign i{width:48px;height:1px;background:var(--gold)}
+.sign b{display:block;font-size:19px}
+.sign span{font-size:15px;color:var(--muted)}
+.heroimg{position:relative}
+.heroimg img{border:1px solid var(--gold);width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:220px 220px 10px 10px}
+.heroimg figcaption{position:absolute;left:-18px;bottom:28px;background:var(--card);border:1px solid var(--line);padding:12px 18px;font-size:14px;line-height:1.35;border-radius:6px}
+.heroimg figcaption b{display:block;font-family:var(--display);font-size:22px}
+figure{margin:0}
+
+/* fakty */
+.facts{background:var(--forest);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.facts div{padding:34px 28px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font-family:var(--display);font-size:44px;line-height:1;color:var(--gold)}
+.facts span{display:block;margin-top:8px;font-size:16px;color:var(--muted)}
+
+section{padding:88px 0}
+.head{display:grid;gap:16px;margin-bottom:44px;max-width:780px}
+
+/* marka */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.product{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.product img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.product div{padding:22px 24px 26px;display:grid;gap:8px}
+.product p{font-size:17px;color:var(--muted)}
+.product small{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+
+/* Klaudia */
+.about{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+blockquote{margin:28px 0 0;padding-left:24px;border-left:3px solid var(--gold);font-family:var(--display);font-style:italic;font-size:30px;line-height:1.25}
+.about ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;font-size:18px}
+.about li{display:flex;gap:12px}
+.about li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-top:11px}
+.about p.txt{margin-top:20px;color:var(--muted);max-width:36em}
+
+/* rola */
+.role{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px}
+.box.dark{background:#0d0d0d;border-color:var(--gold)}
+.box.dark h3{color:var(--gold)}
+.box ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.box li{padding-left:30px;position:relative}
+.box li::before{content:"";position:absolute;left:0;top:12px;width:16px;height:2px;background:var(--gold)}
+
+/* regiony */
+.regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.region{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-weight:500;font-size:17px}
+.pill{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(212,175,55,.12);color:var(--matcha);white-space:nowrap}
+.region.hq{background:#0d0d0d;border-color:var(--gold)}
+.region.hq .pill{background:var(--goldgrad);color:#000}
+.note{margin-top:18px;font-size:15px;color:var(--muted)}
+
+/* proces */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:20px;display:grid;gap:8px;align-content:start}
+.steps li::before{content:"0" counter(s);font-family:var(--display);font-size:46px;line-height:1;color:var(--gold);font-weight:600}
+.steps p{font-size:17px;color:var(--muted)}
+
+/* faq */
+.faq{display:grid;gap:0;max-width:820px}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-family:var(--display);font-size:30px;line-height:.9;color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;color:var(--muted);max-width:40em}
+
+/* formularz */
+.apply{background:var(--forest);border-top:1px solid var(--line)}
+.apply .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.apply .eyebrow{color:var(--gold)}
+.apply .lead{margin-top:20px}
+.mood{margin-top:32px;width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:10px;border:1px solid var(--gold)}
+form{background:#0d0d0d;border:1px solid var(--line);border-radius:12px;padding:34px;display:grid;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:grid;gap:6px;font-size:15px;font-weight:700}
+input,select,textarea{font:inherit;font-size:18px;padding:13px 14px;border:1px solid #3a3a3a;border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+form .btn{justify-self:start}
+#wynik{display:none;background:rgba(212,175,55,.12);color:var(--matcha);border-radius:8px;padding:16px 18px;font-size:17px}
+#wynik.on{display:block}
+.fine{font-size:13px;color:var(--muted)}
+
+footer{padding:34px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero .wrap,.about .wrap,.apply .wrap,.role{grid-template-columns:1fr}
+  .products{grid-template-columns:1fr}
+  .facts .wrap,.steps{grid-template-columns:1fr 1fr}
+  .facts div{border-left:0;padding:22px 0}
+  .heroimg figcaption{left:12px}
+  section{padding:60px 0}
+  nav a:not(.btn){display:none}
+}
+@media (max-width:480px){
+  body{font-size:18px}
+  .row,.steps{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><b>G&amp;A Cosmetics</b><span>Uji · Kioto</span></a>
+    <nav aria-label="Główna">
+      <a href="#marka">Marka</a>
+      <a href="#klaudia">Klaudia</a>
+      <a href="#rola">Rola</a>
+      <a href="#regiony">Regiony</a>
+      <a href="#proces">Proces</a>
+      <a class="btn small" href="#zgloszenie">Zgłoś się</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Nabór · Dyrektorzy Regionalni · Polska</p>
+      <h1 style="margin-top:18px">Szukam liderek, które wprowadzą <em>japońską pielęgnację z Uji</em> do swojego regionu.</h1>
+      <p class="lead">G&amp;A Cosmetics to kosmetyki z zielonej herbaty z Uji w Kioto, tworzone dla kobiet 40+. Buduję zespół dyrektorów regionalnych, po jednej osobie na województwo.</p>
+      <div class="cta">
+        <a class="btn" href="#zgloszenie">Zgłoś się na rozmowę</a>
+        <a class="btn ghost" href="#rola">Zobacz, na czym polega rola</a>
+      </div>
+      <div class="sign">
+        <i></i>
+        <div><b>Klaudia Kubisz</b><span>Dyrektor Generalna G&amp;A Cosmetics Polska</span></div>
+      </div>
+    </div>
+    <figure class="heroimg">
+      <img src="img/klaudia-hero.jpg" alt="Klaudia Kubisz w czarnej sukience w złoconym wnętrzu">
+      <figcaption><b>Klaudia Kubisz</b>Dyrektor Generalna</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="facts">
+  <div class="wrap">
+    <div><b>Uji</b><span>Kioto. Stąd pochodzi herbata w każdym produkcie</span></div>
+    <div><b>EGCG</b><span>katechina zielonej herbaty, główny składnik aktywny</span></div>
+    <div><b>90 min</b><span>trwa tradycyjne gotowanie mydła</span></div>
+    <div><b>16</b><span>produktów w katalogu: mydła, kremy, esencje, lotiony</span></div>
+  </div>
+</div>
+
+<section id="marka">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Marka</p>
+      <h2>Produkt, który łatwo pokazać i trudno pomylić z innym</h2>
+      <p class="lead">Dyrektor regionalny nie sprzedaje obietnicy. Ma w ręku kosmetyk z konkretnym pochodzeniem, składnikiem i historią.</p>
+    </div>
+    <div class="products">
+      <article class="product">
+        <img src="img/spa-soap.jpg" alt="Mydło z matchy G&A z kartonikiem na mokrym bazalcie, w tle bambus i świece">
+        <div><small>Oczyszczanie</small><h3>Matcha Ceremonial Tea Soap</h3><p>Mydło do twarzy z ceremonialnej matchy. Od niego większość klientek zaczyna.</p></div>
+      </article>
+      <article class="product">
+        <img src="img/spa-cream.jpg" alt="Słoik i butelka kremu Catechin Cream na trawertynowym postumencie w wodzie, w tle liście herbaty">
+        <div><small>Pielęgnacja</small><h3>Catechin Cream Uji no Hana</h3><p>Flagowy krem marki z katechinami EGCG, EGF i koenzymem Q10.</p></div>
+      </article>
+      <article class="product">
+        <img src="img/spa-lotion.jpg" alt="Butelka esencji Tea Moisture Essence na czarnym łupku obok miseczki matchy">
+        <div><small>Nawilżanie</small><h3>Moisture Essence with Green Tea</h3><p>Esencja nawilżająca z ekstraktem z zielonej herbaty z Uji.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="klaudia">
+  <div class="wrap">
+    <img class="portrait" src="img/klaudia-portret.jpg" alt="Klaudia Kubisz na plaży o zachodzie słońca, nad nią świetlny znak nieskończoności">
+    <div>
+      <p class="eyebrow">Kto prowadzi nabór</p>
+      <h2 style="margin-top:14px">Klaudia Kubisz</h2>
+      <p class="txt">Jestem z Gdańska. Skończyłam AWFiS i od lat pracuję z kobietami nad formą, nawykami i tym, jak czują się we własnej skórze. Stworzyłam program INFINITY ME. Teraz buduję w Polsce strukturę G&amp;A Cosmetics i sama rozmawiam z każdą kandydatką.</p>
+      <blockquote>„Mój wygląd nie jest losem ani genetyką. Wypracowałam go sama.”</blockquote>
+      <ul>
+        <li>Absolwentka Akademii Wychowania Fizycznego i Sportu w Gdańsku</li>
+        <li>Autorka programu INFINITY ME: 21 dni, 15 minut dziennie</li>
+        <li>3,4 tys. obserwujących, cotygodniowe transmisje na żywo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="rola">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Rola</p>
+      <h2>Dyrektor regionalny odpowiada za jedno województwo</h2>
+    </div>
+    <div class="role">
+      <div class="box dark">
+        <h3>Co robisz</h3>
+        <ul>
+          <li>Budujesz i prowadzisz zespół konsultantek w swoim regionie.</li>
+          <li>Szkolisz zespół z produktów i sposobu ich prezentowania.</li>
+          <li>Organizujesz spotkania i pokazy pielęgnacji dla klientek.</li>
+          <li>Raz w tygodniu omawiasz wyniki regionu z Dyrektor Generalną.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Kogo szukam</h3>
+        <ul>
+          <li>Prowadziłaś już ludzi: zespół sprzedaży, salon, klub, grupę treningową.</li>
+          <li>Znasz swój region i masz w nim sieć kontaktów.</li>
+          <li>Lubisz pracę z kobietami 40+ i rozumiesz ich potrzeby.</li>
+          <li>Chcesz budować coś swojego, a nie odhaczać etat.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Co dostajesz</h3>
+        <ul>
+          <li>Wyłączność na swoje województwo.</li>
+          <li>Szkolenie produktowe i wdrożenie prowadzone przez Klaudię.</li>
+          <li>Zestaw startowy produktów do prezentacji.</li>
+          <li>Materiały sprzedażowe i wsparcie marketingowe centrali.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Wynagrodzenie</h3>
+        <ul>
+          <li>Model prowizyjny od obrotu regionu.</li>
+          <li>Szczegóły i progi przedstawiam na rozmowie, na konkretnych liczbach.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="regiony" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Regiony</p>
+      <h2>16 województw, jedna osoba na każde</h2>
+    </div>
+    <div class="regions" id="lista"></div>
+    <p class="note">Statusy przykładowe. Po starcie naboru lista pokaże, które regiony są już obsadzone.</p>
+  </div>
+</section>
+
+<section id="proces" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Proces</p>
+      <h2>Od zgłoszenia do startu w czterech krokach</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Zgłoszenie</h3><p>Wypełniasz krótki formularz. Zajmuje to dwie minuty.</p></li>
+      <li><h3>Rozmowa z Klaudią</h3><p>30 minut online. Poznajemy się i omawiamy Twój region.</p></li>
+      <li><h3>Produkty w ręku</h3><p>Dostajesz zestaw, testujesz go na sobie i przechodzisz szkolenie.</p></li>
+      <li><h3>Start regionu</h3><p>Ustalamy plan pierwszych 90 dni i zaczynasz budować zespół.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Pytania</p>
+      <h2>Zanim się zgłosisz</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>Czy muszę mieć doświadczenie w kosmetykach?</summary><p>Nie. Produktu nauczysz się na szkoleniu. Ważniejsze jest doświadczenie w prowadzeniu ludzi i znajomość regionu.</p></details>
+      <details><summary>Czy mogę łączyć tę rolę z obecną pracą?</summary><p>Na początku tak. O tym, ile czasu wymaga Twój region, rozmawiamy indywidualnie.</p></details>
+      <details><summary>Co, jeśli moje województwo jest już zajęte?</summary><p>Zgłoś się mimo to. Wpiszę Cię na listę rezerwową albo zaproponuję sąsiedni region.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="apply" id="zgloszenie">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Zgłoszenie</p>
+      <h2 style="margin-top:14px">Porozmawiajmy o Twoim regionie</h2>
+      <p class="lead">Zostaw kontakt. Oddzwonię osobiście w ciągu dwóch dni roboczych i umówimy rozmowę.</p>
+      <img class="mood" src="img/klaudia-pantera.jpg" alt="Klaudia w czarnej chuście obok czarnej pantery">
+    </div>
+    <form id="form" novalidate>
+      <div class="row">
+        <label for="imie">Imię i nazwisko<input id="imie" name="imie" autocomplete="name" required></label>
+        <label for="tel">Telefon<input id="tel" name="tel" type="tel" autocomplete="tel" required></label>
+      </div>
+      <div class="row">
+        <label for="mail">E-mail<input id="mail" name="mail" type="email" autocomplete="email"></label>
+        <label for="woj">Województwo<select id="woj" name="woj"></select></label>
+      </div>
+      <label for="dosw">Kogo i gdzie prowadziłaś do tej pory?<textarea id="dosw" name="dosw"></textarea></label>
+      <button class="btn" type="submit">Wyślij zgłoszenie</button>
+      <p id="wynik" role="status"></p>
+      <p class="fine">Wersja pokazowa strony. Formularz jeszcze nie wysyła danych.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>G&amp;A Cosmetics · kosmetyki z zielonej herbaty z Uji, Kioto</span>
+    <span>Wersja pokazowa · treści do akceptacji</span>
+  </div>
+</footer>
+
+<script>
+const woj=["Dolnośląskie","Kujawsko-pomorskie","Lubelskie","Lubuskie","Łódzkie","Małopolskie","Mazowieckie","Opolskie","Podkarpackie","Podlaskie","Pomorskie","Śląskie","Świętokrzyskie","Warmińsko-mazurskie","Wielkopolskie","Zachodniopomorskie"];
+const lista=document.getElementById("lista"), sel=document.getElementById("woj");
+for(const w of woj){
+  const hq=w==="Pomorskie";
+  const d=document.createElement("div");
+  d.className="region"+(hq?" hq":"");
+  const n=document.createElement("span"); n.textContent=w;
+  const p=document.createElement("span"); p.className="pill"; p.textContent=hq?"Centrala · Gdańsk":"Nabór otwarty";
+  d.append(n,p); lista.append(d);
+  if(!hq){const o=document.createElement("option"); o.textContent=w; sel.append(o);}
+}
+document.getElementById("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const out=document.getElementById("wynik");
+  const imie=document.getElementById("imie").value.trim(), tel=document.getElementById("tel").value.trim();
+  out.classList.add("on");
+  out.textContent=(!imie||!tel)
+    ? "Podaj imię i nazwisko oraz telefon, żeby Klaudia mogła oddzwonić."
+    : "Tak będzie wyglądać potwierdzenie. To wersja pokazowa, więc zgłoszenie nie zostało nigdzie wysłane.";
+});
+</script>
+</body>
+</html>
