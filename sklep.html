@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sklep G&A Cosmetics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Układ: szeroka kolumna 1160px, asymetryczne dwie szpalty, czerń i metaliczne złoto */
+  --paper:#000000;      /* czerń, tło */
+  --card:#0d0d0d;       /* powierzchnie */
+  --ink:#f7f5ef;        /* tekst */
+  --muted:#a6a6a6;      /* tekst pomocniczy */
+  --matcha:#d4af37;     /* złoto (dawny akcent drugi) */
+  --forest:#080808;     /* pasy */
+  --gold:#d4af37;       /* złoto, akcent główny */
+  --goldgrad:linear-gradient(135deg,#f6e08e 0%,#d4af37 42%,#9a771b 100%);
+  --line:#262626;       /* linie */
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,84px);letter-spacing:-.01em}
+h2{font-size:clamp(36px,4.4vw,56px)}
+h3{font-size:30px}
+p{margin:0}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.lead{font-size:22px;color:var(--muted);max-width:34em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* nagłówek */
+header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 24px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.brand b{font-family:var(--display);font-size:32px;font-weight:700;letter-spacing:.02em}
+.brand span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:16px;font-weight:500}
+nav a:hover{color:var(--gold)}
+.btn{display:inline-block;background:var(--goldgrad);color:#000;font-weight:700;font-size:18px;padding:16px 30px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-family:var(--body)}
+.btn:hover{filter:brightness(1.12)}
+.btn.small{padding:10px 20px;font-size:15px}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);filter:none}
+
+/* hero */
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
+.hero h1 em{font-style:italic;font-weight:500;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-top:24px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.sign{margin-top:36px;display:flex;gap:16px;align-items:center}
+.sign i{width:48px;height:1px;background:var(--gold)}
+.sign b{display:block;font-size:19px}
+.sign span{font-size:15px;color:var(--muted)}
+.heroimg{position:relative}
+.heroimg img{border:1px solid var(--gold);width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:220px 220px 10px 10px}
+.heroimg figcaption{position:absolute;left:-18px;bottom:28px;background:var(--card);border:1px solid var(--line);padding:12px 18px;font-size:14px;line-height:1.35;border-radius:6px}
+.heroimg figcaption b{display:block;font-family:var(--display);font-size:22px}
+figure{margin:0}
+
+/* fakty */
+.facts{background:var(--forest);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.facts div{padding:34px 28px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font-family:var(--display);font-size:44px;line-height:1;color:var(--gold)}
+.facts span{display:block;margin-top:8px;font-size:16px;color:var(--muted)}
+
+section{padding:88px 0}
+.head{display:grid;gap:16px;margin-bottom:44px;max-width:780px}
+
+/* marka */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.product{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.product img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.product div{padding:22px 24px 26px;display:grid;gap:8px}
+.product p{font-size:17px;color:var(--muted)}
+.product small{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+
+/* Klaudia */
+.about{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+blockquote{margin:28px 0 0;padding-left:24px;border-left:3px solid var(--gold);font-family:var(--display);font-style:italic;font-size:30px;line-height:1.25}
+.about ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;font-size:18px}
+.about li{display:flex;gap:12px}
+.about li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-top:11px}
+.about p.txt{margin-top:20px;color:var(--muted);max-width:36em}
+
+/* rola */
+.role{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px}
+.box.dark{background:#0d0d0d;border-color:var(--gold)}
+.box.dark h3{color:var(--gold)}
+.box ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.box li{padding-left:30px;position:relative}
+.box li::before{content:"";position:absolute;left:0;top:12px;width:16px;height:2px;background:var(--gold)}
+
+/* regiony */
+.regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.region{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-weight:500;font-size:17px}
+.pill{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(212,175,55,.12);color:var(--matcha);white-space:nowrap}
+.region.hq{background:#0d0d0d;border-color:var(--gold)}
+.region.hq .pill{background:var(--goldgrad);color:#000}
+.note{margin-top:18px;font-size:15px;color:var(--muted)}
+
+/* proces */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:20px;display:grid;gap:8px;align-content:start}
+.steps li::before{content:"0" counter(s);font-family:var(--display);font-size:46px;line-height:1;color:var(--gold);font-weight:600}
+.steps p{font-size:17px;color:var(--muted)}
+
+/* faq */
+.faq{display:grid;gap:0;max-width:820px}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-family:var(--display);font-size:30px;line-height:.9;color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;color:var(--muted);max-width:40em}
+
+/* formularz */
+.apply{background:var(--forest);border-top:1px solid var(--line)}
+.apply .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.apply .eyebrow{color:var(--gold)}
+.apply .lead{margin-top:20px}
+.mood{margin-top:32px;width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:10px;border:1px solid var(--gold)}
+form{background:#0d0d0d;border:1px solid var(--line);border-radius:12px;padding:34px;display:grid;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:grid;gap:6px;font-size:15px;font-weight:700}
+input,select,textarea{font:inherit;font-size:18px;padding:13px 14px;border:1px solid #3a3a3a;border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+form .btn{justify-self:start}
+#wynik{display:none;background:rgba(212,175,55,.12);color:var(--matcha);border-radius:8px;padding:16px 18px;font-size:17px}
+#wynik.on{display:block}
+.fine{font-size:13px;color:var(--muted)}
+
+footer{padding:34px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero .wrap,.about .wrap,.apply .wrap,.role{grid-template-columns:1fr}
+  .products{grid-template-columns:1fr}
+  .facts .wrap,.steps{grid-template-columns:1fr 1fr}
+  .facts div{border-left:0;padding:22px 0}
+  .heroimg figcaption{left:12px}
+  section{padding:60px 0}
+  nav a:not(.btn):not(.keep){display:none}
+}
+@media (max-width:480px){
+  body{font-size:18px}
+  .row,.steps{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* sklep */
+.shophead{padding:64px 0 28px}
+.shophead h1{font-size:clamp(40px,5.4vw,72px)}
+.shophead h1 em{font-style:italic;font-weight:500;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shophead .lead{margin-top:20px}
+.by{margin-top:26px;display:flex;gap:16px;align-items:center}
+.by img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 10%;border:1px solid var(--gold)}
+.by b{display:block;font-size:18px}.by span{font-size:15px;color:var(--muted)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 34px}
+.chip{font:inherit;font-size:16px;font-weight:500;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--goldgrad);color:#000;border-color:transparent;font-weight:700}
+.shop{padding:0 0 88px}
+.products{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.product[hidden]{display:none}
+.product img{height:auto}
+.product div{align-content:start;flex:1}
+.product h3{font-size:27px}
+.product p.pl{color:var(--ink);font-weight:500}
+.product .buy{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 0;margin-top:auto;flex-wrap:wrap}
+.product .buy b{font-family:var(--display);font-size:32px;color:var(--gold);line-height:1}
+.cartbtn span{display:inline-block;min-width:22px;margin-left:6px;padding:1px 7px;border-radius:999px;background:#000;color:var(--gold);font-size:13px}
+.tiktok{border-top:1px solid var(--line);background:var(--forest);padding:56px 0}
+.tiktok .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.tiktok p{color:var(--muted);max-width:34em;margin-top:10px}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:12px;padding:30px;width:min(520px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{font-size:34px}
+dialog ul{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;font-size:17px}
+dialog li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+dialog .sum{display:flex;justify-content:space-between;font-weight:700;font-size:20px}
+dialog .demo{margin:18px 0;background:rgba(212,175,55,.12);color:var(--gold);border-radius:8px;padding:14px 16px;font-size:16px}
+dialog .acts{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){nav a.keep{display:inline-block !important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><b>G&amp;A Cosmetics</b><span>Uji · Kioto</span></a>
+    <nav aria-label="Główna">
+      <a class="keep" href="index.html">Nabór dyrektorów</a>
+      <a class="keep" href="sklep.html" aria-current="page" style="color:var(--gold)">Sklep</a>
+      <button class="btn small cartbtn" type="button" id="koszyk">Koszyk<span id="ile">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="shophead">
+  <div class="wrap">
+    <p class="eyebrow">Sklep · 16 produktów</p>
+    <h1 style="margin-top:18px">Pielęgnacja z <em>zielonej herbaty z Uji</em></h1>
+    <p class="lead">Mydła, kremy, esencje i olejki G&amp;A Cosmetics. Każdy produkt powstaje w Japonii, z herbaty uprawianej w Uji pod Kioto.</p>
+    <div class="by">
+      <img src="img/klaudia-hero.jpg" alt="Klaudia Kubisz">
+      <div><b>Poleca Klaudia Kubisz</b><span>Dyrektor Generalna G&amp;A Cosmetics Polska</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="shop">
+  <div class="wrap">
+    <div class="chips" role="group" aria-label="Filtr kategorii">
+      <button type="button" class="chip on" data-f="wszystko" aria-pressed="true">Wszystko</button>
+      <button type="button" class="chip" data-f="mydla" aria-pressed="false">Mydła</button>
+      <button type="button" class="chip" data-f="kremy" aria-pressed="false">Kremy</button>
+      <button type="button" class="chip" data-f="esencje" aria-pressed="false">Esencje i lotiony</button>
+      <button type="button" class="chip" data-f="olejki" aria-pressed="false">Olejki i maski</button>
+      <button type="button" class="chip" data-f="suplementy" aria-pressed="false">Suplementy</button>
+    </div>
+    <div class="products" id="lista">
+      <article class="product" data-g="mydla">
+        <img src="img/p-matcha-soap.jpg" alt="Mydło z matchy z kartonikiem na mokrym bazalcie" loading="lazy" width="900" height="1125">
+        <div><small>Mydła</small><h3>Matcha Ceremonial Tea Soap</h3><p class="pl">Mydło do twarzy z ceremonialnej matchy</p><p>Gęsta, kremowa piana z matchy z Uji. Oczyszcza i zostawia skórę miękką, bez uczucia ściągnięcia.</p>
+          <div class="buy"><b>45 zł</b><button class="btn small" type="button" data-h="matcha-soap">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="mydla">
+        <img src="img/p-gyokuro-soap.jpg" alt="Bursztynowe mydło gyokuro na mokrym bazalcie" loading="lazy" width="900" height="1125">
+        <div><small>Mydła</small><h3>Gyokuro Green Tea Soap</h3><p class="pl">Mydło do twarzy z herbaty gyokuro</p><p>Przezroczyste mydło z ekstraktem z gyokuro, najdelikatniejszej zielonej herbaty. Do codziennego mycia twarzy.</p>
+          <div class="buy"><b>45 zł</b><button class="btn small" type="button" data-h="gyokuro-soap">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="mydla">
+        <img src="img/p-kakinouruoi-soap.jpg" alt="Pomarańczowe mydło z persymoną na ceramicznej podstawce na łupku" loading="lazy" width="900" height="1125">
+        <div><small>Mydła</small><h3>Kaki no Uruoi Moisturizing Soap</h3><p class="pl">Mydło nawilżające z persymoną</p><p>Mydło z ekstraktem z persymony (kaki) i zielonej herbaty. Odświeża skórę twarzy i ciała.</p>
+          <div class="buy"><b>45 zł</b><button class="btn small" type="button" data-h="kakinouruoi-soap">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="mydla">
+        <img src="img/p-baby-soap.jpg" alt="Kremowe okrągłe mydło na trawertynowym postumencie" loading="lazy" width="900" height="1125">
+        <div><small>Mydła</small><h3>Baby Green Tea Soap</h3><p class="pl">Łagodne mydło z zieloną herbatą</p><p>Bezzapachowe mydło o łagodnej recepturze, tworzone z myślą o skórze wrażliwej. Do twarzy i ciała.</p>
+          <div class="buy"><b>45 zł</b><button class="btn small" type="button" data-h="baby-soap">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="kremy">
+        <img src="img/p-cream.jpg" alt="Słoik i butelka kremu Catechin Cream na trawertynie" loading="lazy" width="900" height="1125">
+        <div><small>Kremy</small><h3>Catechin Cream Uji no Hana</h3><p class="pl">Krem z katechinami z zielonej herbaty</p><p>Flagowy krem marki. Katechiny z herbaty z Uji w lekkiej formule do twarzy, na dzień i na noc.</p>
+          <div class="buy"><b>79 zł</b><button class="btn small" type="button" data-h="cream">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="kremy">
+        <img src="img/p-moisture-cream.jpg" alt="Szklany słoik kremu nawilżającego na czarnym łupku" loading="lazy" width="900" height="1125">
+        <div><small>Kremy</small><h3>Moisture Cream with Green Tea</h3><p class="pl">Krem nawilżający z zieloną herbatą</p><p>Bogatszy krem na wieczór. Otula skórę i ogranicza uczucie suchości.</p>
+          <div class="buy"><b>79 zł</b><button class="btn small" type="button" data-h="moisture-cream">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="esencje">
+        <img src="img/p-moisture-essence.jpg" alt="Butelka esencji z pompką na czarnym łupku" loading="lazy" width="900" height="1125">
+        <div><small>Esencje i lotiony</small><h3>Moisture Essence with Green Tea</h3><p class="pl">Esencja nawilżająca z zieloną herbatą</p><p>Skoncentrowana esencja pod krem. Kilka kropli wystarcza na twarz i szyję.</p>
+          <div class="buy"><b>75 zł</b><button class="btn small" type="button" data-h="moisture-essence">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="esencje">
+        <img src="img/p-stocksolution.jpg" alt="Granatowa butelka koncentratu z pompką na czarnym łupku" loading="lazy" width="900" height="1125">
+        <div><small>Esencje i lotiony</small><h3>Green Tea Stock Solution</h3><p class="pl">Koncentrat z ekstraktu zielonej herbaty</p><p>Czysty ekstrakt z herbaty z Uji w butelce z pompką. Do stosowania solo lub jako dodatek do kremu.</p>
+          <div class="buy"><b>75 zł</b><button class="btn small" type="button" data-h="stocksolution">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="esencje">
+        <img src="img/p-moisture-lotion.jpg" alt="Wysoka butelka toniku na trawertynowym postumencie" loading="lazy" width="900" height="1125">
+        <div><small>Esencje i lotiony</small><h3>Moisture Lotion with Green Tea</h3><p class="pl">Tonik nawilżający z zieloną herbatą</p><p>Pierwszy krok po myciu. Przywraca skórze komfort i przygotowuje ją na esencję i krem.</p>
+          <div class="buy"><b>65 zł</b><button class="btn small" type="button" data-h="moisture-lotion">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="esencje">
+        <img src="img/p-mens-lotion.jpg" alt="Butelka męskiego toniku z czarną etykietą na mokrym bazalcie" loading="lazy" width="900" height="1125">
+        <div><small>Esencje i lotiony</small><h3>Men&#x27;s Lotion with Green Tea</h3><p class="pl">Tonik dla mężczyzn z zieloną herbatą</p><p>Lekki tonik po goleniu i myciu. Nie zostawia lepkiej warstwy.</p>
+          <div class="buy"><b>65 zł</b><button class="btn small" type="button" data-h="mens-lotion">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="esencje">
+        <img src="img/p-body-lotion.jpg" alt="Butelka balsamu do ciała na czarnym łupku" loading="lazy" width="900" height="1125">
+        <div><small>Esencje i lotiony</small><h3>Body Lotion with Green Tea</h3><p class="pl">Balsam do ciała z zieloną herbatą</p><p>Szybko wchłaniający się balsam na co dzień, z ekstraktem z zielonej herbaty.</p>
+          <div class="buy"><b>55 zł</b><button class="btn small" type="button" data-h="body-lotion">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="olejki">
+        <img src="img/p-squalane.jpg" alt="Butelka olejku skwalanowego w zielone paski na trawertynie" loading="lazy" width="900" height="1125">
+        <div><small>Olejki i maski</small><h3>Squalane Oil with Green Tea</h3><p class="pl">Olejek skwalanowy z zieloną herbatą</p><p>Lekki olejek do twarzy. Jedna, dwie krople na wilgotną skórę zamykają pielęgnację.</p>
+          <div class="buy"><b>69 zł</b><button class="btn small" type="button" data-h="squalane">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="olejki">
+        <img src="img/p-oilcleansing.jpg" alt="Biała butelka olejku do demakijażu z pompką na mokrym bazalcie" loading="lazy" width="900" height="1125">
+        <div><small>Olejki i maski</small><h3>Oil Cleansing with Green Tea</h3><p class="pl">Olejek do demakijażu z zieloną herbatą</p><p>Rozpuszcza makijaż i filtr przeciwsłoneczny. Zmywa się wodą, bez tłustej warstwy.</p>
+          <div class="buy"><b>69 zł</b><button class="btn small" type="button" data-h="oilcleansing">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="olejki">
+        <img src="img/p-pack.jpg" alt="Zielona saszetka maseczki z herbaty na trawertynowym postumencie" loading="lazy" width="900" height="1125">
+        <div><small>Olejki i maski</small><h3>Green Tea Face Pack</h3><p class="pl">Maseczka do twarzy z zielonej herbaty</p><p>Sproszkowana maseczka do rozrobienia z wodą. Rytuał raz, dwa razy w tygodniu.</p>
+          <div class="buy"><b>59 zł</b><button class="btn small" type="button" data-h="pack">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="suplementy">
+        <img src="img/p-lactoferrin.jpg" alt="Opakowanie i słoik suplementu z laktoferyną na mokrym bazalcie" loading="lazy" width="900" height="1125">
+        <div><small>Suplementy</small><h3>Lactoferrin with Green Tea</h3><p class="pl">Laktoferyna z zieloną herbatą</p><p>Suplement diety w tabletkach. Uzupełnienie codziennej pielęgnacji od środka.</p>
+          <div class="buy"><b>69 zł</b><button class="btn small" type="button" data-h="lactoferrin">Dodaj do koszyka</button></div></div>
+      </article>
+      <article class="product" data-g="suplementy">
+        <img src="img/p-phosphorus.jpg" alt="Pudełko suplementu z ampułkami i saszetkami na trawertynie" loading="lazy" width="900" height="1125">
+        <div><small>Suplementy</small><h3>Phosphorus with Green Tea</h3><p class="pl">Suplement z zieloną herbatą</p><p>Suplement diety w saszetkach i ampułkach z dodatkiem zielonej herbaty.</p>
+          <div class="buy"><b>69 zł</b><button class="btn small" type="button" data-h="phosphorus">Dodaj do koszyka</button></div></div>
+      </article>
+    </div>
+  </div>
+</div>
+
+<div class="tiktok">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">TikTok Shop</p>
+      <h2 style="margin-top:12px">Kup prosto z filmu Klaudii</h2>
+      <p>Te same produkty będą dostępne w TikTok Shop, z zakupem jednym kliknięciem podczas transmisji na żywo.</p>
+    </div>
+    <a class="btn ghost" aria-disabled="true" role="link" tabindex="0">Wkrótce w TikTok Shop</a>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>G&amp;A Cosmetics · kosmetyki z zielonej herbaty z Uji, Kioto</span>
+    <span>Wersja pokazowa · ceny i opisy do akceptacji</span>
+  </div>
+</footer>
+
+<dialog id="okno" aria-labelledby="okno-t">
+  <h2 id="okno-t">Koszyk</h2>
+  <ul id="poz"></ul>
+  <div class="sum"><span>Razem</span><span id="razem">0 zł</span></div>
+  <p class="demo">Wersja pokazowa. Zamówienia i płatności nie są jeszcze uruchomione.</p>
+  <div class="acts">
+    <button class="btn small" type="button" id="zamknij">Wróć do sklepu</button>
+    <button class="btn small ghost" type="button" id="wyczysc">Wyczyść koszyk</button>
+  </div>
+</dialog>
+
+<script>
+const P={"matcha-soap": ["Matcha Ceremonial Tea Soap", 45], "gyokuro-soap": ["Gyokuro Green Tea Soap", 45], "kakinouruoi-soap": ["Kaki no Uruoi Moisturizing Soap", 45], "baby-soap": ["Baby Green Tea Soap", 45], "cream": ["Catechin Cream Uji no Hana", 79], "moisture-cream": ["Moisture Cream with Green Tea", 79], "moisture-essence": ["Moisture Essence with Green Tea", 75], "stocksolution": ["Green Tea Stock Solution", 75], "moisture-lotion": ["Moisture Lotion with Green Tea", 65], "mens-lotion": ["Men's Lotion with Green Tea", 65], "body-lotion": ["Body Lotion with Green Tea", 55], "squalane": ["Squalane Oil with Green Tea", 69], "oilcleansing": ["Oil Cleansing with Green Tea", 69], "pack": ["Green Tea Face Pack", 59], "lactoferrin": ["Lactoferrin with Green Tea", 69], "phosphorus": ["Phosphorus with Green Tea", 69]};
+const k={};const $=s=>document.querySelector(s);
+function rys(){
+  const e=Object.entries(k);let s=0,n=0;
+  $('#poz').innerHTML=e.length?'':'<li><span>Koszyk jest pusty.</span></li>';
+  e.forEach(([h,q])=>{s+=q*P[h][1];n+=q;const li=document.createElement('li');
+    const a=document.createElement('span');a.textContent=q+' × '+P[h][0];
+    const b=document.createElement('span');b.textContent=q*P[h][1]+' zł';li.append(a,b);$('#poz').append(li);});
+  $('#razem').textContent=s+' zł';$('#ile').textContent=n;
+}
+document.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>{k[b.dataset.h]=(k[b.dataset.h]||0)+1;rys();b.textContent='Dodano ✓';setTimeout(()=>b.textContent='Dodaj do koszyka',1200);}));
+$('#koszyk').addEventListener('click',()=>{rys();$('#okno').showModal();});
+$('#zamknij').addEventListener('click',()=>$('#okno').close());
+$('#wyczysc').addEventListener('click',()=>{for(const h in k)delete k[h];rys();});
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c);});
+  document.querySelectorAll('#lista .product').forEach(p=>p.hidden=c.dataset.f!=='wszystko'&&p.dataset.g!==c.dataset.f);
+}));
+</script>
+</body>
+</html>
