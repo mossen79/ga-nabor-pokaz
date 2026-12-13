@@ -167,41 +167,70 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* sklep */
-.shophead{padding:64px 0 28px}
-.shophead h1{font-size:clamp(40px,5.4vw,72px)}
-.shophead h1 em{font-style:italic;font-weight:500;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.shophead .lead{margin-top:20px}
-.by{margin-top:26px;display:flex;gap:16px;align-items:center}
-.by img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 10%;border:1px solid var(--gold)}
-.by b{display:block;font-size:18px}.by span{font-size:15px;color:var(--muted)}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 34px}
-.chip{font:inherit;font-size:16px;font-weight:500;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.chip:hover{border-color:var(--gold)}
-.chip.on{background:var(--goldgrad);color:#000;border-color:transparent;font-weight:700}
-.shop{padding:0 0 88px}
-.products{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+/* sklep: jasna odsłona. Układ: szeroka siatka, zdjęcie na perłowym tle bez ramek, opis pod spodem jak w katalogu jubilera */
+:root{
+  --paper:#f7f4ee;      /* perłowa biel, tło */
+  --card:#ffffff;       /* powierzchnie */
+  --ink:#1c2420;        /* głęboka zieleń-czerń, tekst */
+  --muted:#6b6f68;      /* tekst pomocniczy */
+  --forest:#efeae0;     /* pasy */
+  --gold:#8a6a1f;       /* stare złoto, czytelne na jasnym */
+  --goldgrad:linear-gradient(135deg,#c9a54a 0%,#a8842e 50%,#7d5f17 100%);
+  --line:#ddd6c8;       /* linie */
+  color-scheme:light;
+}
+header{background:rgba(247,244,238,.94);backdrop-filter:blur(8px)}
+.brand b{letter-spacing:.06em}
+.btn{background:var(--ink);color:var(--paper);font-weight:600;letter-spacing:.04em}
+.btn:hover{filter:none;background:var(--gold)}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.shophead{padding:84px 0 44px;text-align:center}
+.shophead .eyebrow{letter-spacing:.28em}
+.shophead h1{font-size:clamp(40px,5.6vw,76px);font-weight:500;max-width:14em;margin:18px auto 0}
+.shophead h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+.shophead .lead{margin:22px auto 0;font-size:20px}
+.rule{width:64px;height:1px;background:var(--gold);margin:34px auto 0}
+.by{margin-top:30px;display:inline-flex;gap:14px;align-items:center;text-align:left}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 10%;border:1px solid var(--line)}
+.by b{display:block;font-size:16px;font-weight:600}.by span{font-size:14px;color:var(--muted)}
+.chips{display:flex;gap:6px 30px;flex-wrap:wrap;justify-content:center;margin:0 0 48px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.chip{font:inherit;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:8px 2px;border:0;border-bottom:1px solid transparent;background:none;color:var(--muted);cursor:pointer}
+.chip:hover{color:var(--ink)}
+.chip.on{color:var(--ink);border-bottom-color:var(--gold)}
+.shop{padding:0 0 104px}
+.products{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:56px 32px}
+.product{background:none;border:0;border-radius:0;overflow:visible}
 .product[hidden]{display:none}
-.product img{height:auto}
-.product div{align-content:start;flex:1}
-.product h3{font-size:27px}
-.product p.pl{color:var(--ink);font-weight:500}
-.product .buy{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 0;margin-top:auto;flex-wrap:wrap}
-.product .buy b{font-family:var(--display);font-size:32px;color:var(--gold);line-height:1}
-.cartbtn span{display:inline-block;min-width:22px;margin-left:6px;padding:1px 7px;border-radius:999px;background:#000;color:var(--gold);font-size:13px}
-.tiktok{border-top:1px solid var(--line);background:var(--forest);padding:56px 0}
+.product img{height:auto;border-radius:2px;transition:transform .5s ease}
+.product figure{overflow:hidden;border-radius:2px}
+.product:hover img{transform:scale(1.035)}
+.product div{padding:20px 4px 0;align-content:start;flex:1;gap:6px;text-align:center}
+.product small{color:var(--gold);letter-spacing:.22em;font-size:12px}
+.product h3{font-size:28px;font-weight:600}
+.product p{font-size:16px}
+.product p.pl{color:var(--ink);font-weight:500;font-size:16px}
+.product .buy{display:grid;justify-items:center;gap:14px;padding:12px 0 0;margin-top:auto}
+.product .buy b{font-family:var(--display);font-size:28px;font-weight:600;color:var(--ink);line-height:1;font-variant-numeric:lining-nums}
+.product .buy .btn{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);border-radius:0;padding:12px 26px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.product .buy .btn:hover{background:var(--ink);color:var(--paper)}
+.cartbtn{border-radius:0;letter-spacing:.14em;text-transform:uppercase;font-size:13px !important}
+.cartbtn span{display:inline-block;min-width:22px;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:12px}
+.tiktok{border-top:1px solid var(--line);background:var(--forest);padding:64px 0}
 .tiktok .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.tiktok h2{font-weight:500}
 .tiktok p{color:var(--muted);max-width:34em;margin-top:10px}
-.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
-dialog{background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:12px;padding:30px;width:min(520px,calc(100vw - 32px))}
-dialog::backdrop{background:rgba(0,0,0,.7)}
-dialog h2{font-size:34px}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;border-radius:0}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:34px;width:min(520px,calc(100vw - 32px));box-shadow:0 30px 80px rgba(28,36,32,.25)}
+dialog::backdrop{background:rgba(28,36,32,.45)}
+dialog h2{font-size:34px;font-weight:500}
 dialog ul{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;font-size:17px}
 dialog li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
 dialog .sum{display:flex;justify-content:space-between;font-weight:700;font-size:20px}
-dialog .demo{margin:18px 0;background:rgba(212,175,55,.12);color:var(--gold);border-radius:8px;padding:14px 16px;font-size:16px}
+dialog .demo{margin:18px 0;background:var(--forest);color:var(--muted);border-radius:2px;padding:14px 16px;font-size:15px}
 dialog .acts{display:flex;gap:12px;flex-wrap:wrap}
-@media (max-width:900px){nav a.keep{display:inline-block !important}}
+dialog .btn{border-radius:0}
+@media (max-width:900px){nav a.keep{display:inline-block !important}.shophead{padding:52px 0 32px}.products{gap:44px 20px}}
+@media (prefers-reduced-motion:reduce){.product img{transition:none}.product:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -211,7 +240,7 @@ dialog .acts{display:flex;gap:12px;flex-wrap:wrap}
     <a class="brand" href="index.html"><b>G&amp;A Cosmetics</b><span>Uji · Kioto</span></a>
     <nav aria-label="Główna">
       <a class="keep" href="index.html">Nabór dyrektorów</a>
-      <a class="keep" href="sklep.html" aria-current="page" style="color:var(--gold)">Sklep</a>
+      <a class="keep" href="sklep.html" aria-current="page" style="color:var(--gold);font-weight:700">Sklep</a>
       <button class="btn small cartbtn" type="button" id="koszyk">Koszyk<span id="ile">0</span></button>
     </nav>
   </div>
@@ -223,6 +252,7 @@ dialog .acts{display:flex;gap:12px;flex-wrap:wrap}
     <p class="eyebrow">Sklep · 16 produktów</p>
     <h1 style="margin-top:18px">Pielęgnacja z <em>zielonej herbaty z Uji</em></h1>
     <p class="lead">Mydła, kremy, esencje i olejki G&amp;A Cosmetics. Każdy produkt powstaje w Japonii, z herbaty uprawianej w Uji pod Kioto.</p>
+    <div class="rule"></div>
     <div class="by">
       <img src="img/klaudia-hero.jpg" alt="Klaudia Kubisz">
       <div><b>Poleca Klaudia Kubisz</b><span>Dyrektor Generalna G&amp;A Cosmetics Polska</span></div>
@@ -242,82 +272,82 @@ dialog .acts{display:flex;gap:12px;flex-wrap:wrap}
     </div>
     <div class="products" id="lista">
       <article class="product" data-g="mydla">
-        <img src="img/p-matcha-soap.jpg" alt="Mydło z matchy z kartonikiem na mokrym bazalcie" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-matcha-soap.jpg" alt="Mydło z matchy z kartonikiem na mokrym bazalcie" loading="lazy" width="900" height="1125"></figure>
         <div><small>Mydła</small><h3>Matcha Ceremonial Tea Soap</h3><p class="pl">Mydło do twarzy z ceremonialnej matchy</p><p>Gęsta, kremowa piana z matchy z Uji. Oczyszcza i zostawia skórę miękką, bez uczucia ściągnięcia.</p>
           <div class="buy"><b>45 zł</b><button class="btn small" type="button" data-h="matcha-soap">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="mydla">
-        <img src="img/p-gyokuro-soap.jpg" alt="Bursztynowe mydło gyokuro na mokrym bazalcie" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-gyokuro-soap.jpg" alt="Bursztynowe mydło gyokuro na mokrym bazalcie" loading="lazy" width="900" height="1125"></figure>
         <div><small>Mydła</small><h3>Gyokuro Green Tea Soap</h3><p class="pl">Mydło do twarzy z herbaty gyokuro</p><p>Przezroczyste mydło z ekstraktem z gyokuro, najdelikatniejszej zielonej herbaty. Do codziennego mycia twarzy.</p>
           <div class="buy"><b>45 zł</b><button class="btn small" type="button" data-h="gyokuro-soap">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="mydla">
-        <img src="img/p-kakinouruoi-soap.jpg" alt="Pomarańczowe mydło z persymoną na ceramicznej podstawce na łupku" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-kakinouruoi-soap.jpg" alt="Pomarańczowe mydło z persymoną na ceramicznej podstawce na łupku" loading="lazy" width="900" height="1125"></figure>
         <div><small>Mydła</small><h3>Kaki no Uruoi Moisturizing Soap</h3><p class="pl">Mydło nawilżające z persymoną</p><p>Mydło z ekstraktem z persymony (kaki) i zielonej herbaty. Odświeża skórę twarzy i ciała.</p>
           <div class="buy"><b>45 zł</b><button class="btn small" type="button" data-h="kakinouruoi-soap">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="mydla">
-        <img src="img/p-baby-soap.jpg" alt="Kremowe okrągłe mydło na trawertynowym postumencie" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-baby-soap.jpg" alt="Kremowe okrągłe mydło na trawertynowym postumencie" loading="lazy" width="900" height="1125"></figure>
         <div><small>Mydła</small><h3>Baby Green Tea Soap</h3><p class="pl">Łagodne mydło z zieloną herbatą</p><p>Bezzapachowe mydło o łagodnej recepturze, tworzone z myślą o skórze wrażliwej. Do twarzy i ciała.</p>
           <div class="buy"><b>45 zł</b><button class="btn small" type="button" data-h="baby-soap">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="kremy">
-        <img src="img/p-cream.jpg" alt="Słoik i butelka kremu Catechin Cream na trawertynie" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-cream.jpg" alt="Słoik i butelka kremu Catechin Cream na trawertynie" loading="lazy" width="900" height="1125"></figure>
         <div><small>Kremy</small><h3>Catechin Cream Uji no Hana</h3><p class="pl">Krem z katechinami z zielonej herbaty</p><p>Flagowy krem marki. Katechiny z herbaty z Uji w lekkiej formule do twarzy, na dzień i na noc.</p>
           <div class="buy"><b>79 zł</b><button class="btn small" type="button" data-h="cream">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="kremy">
-        <img src="img/p-moisture-cream.jpg" alt="Szklany słoik kremu nawilżającego na czarnym łupku" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-moisture-cream.jpg" alt="Szklany słoik kremu nawilżającego na czarnym łupku" loading="lazy" width="900" height="1125"></figure>
         <div><small>Kremy</small><h3>Moisture Cream with Green Tea</h3><p class="pl">Krem nawilżający z zieloną herbatą</p><p>Bogatszy krem na wieczór. Otula skórę i ogranicza uczucie suchości.</p>
           <div class="buy"><b>79 zł</b><button class="btn small" type="button" data-h="moisture-cream">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="esencje">
-        <img src="img/p-moisture-essence.jpg" alt="Butelka esencji z pompką na czarnym łupku" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-moisture-essence.jpg" alt="Butelka esencji z pompką na czarnym łupku" loading="lazy" width="900" height="1125"></figure>
         <div><small>Esencje i lotiony</small><h3>Moisture Essence with Green Tea</h3><p class="pl">Esencja nawilżająca z zieloną herbatą</p><p>Skoncentrowana esencja pod krem. Kilka kropli wystarcza na twarz i szyję.</p>
           <div class="buy"><b>75 zł</b><button class="btn small" type="button" data-h="moisture-essence">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="esencje">
-        <img src="img/p-stocksolution.jpg" alt="Granatowa butelka koncentratu z pompką na czarnym łupku" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-stocksolution.jpg" alt="Granatowa butelka koncentratu z pompką na czarnym łupku" loading="lazy" width="900" height="1125"></figure>
         <div><small>Esencje i lotiony</small><h3>Green Tea Stock Solution</h3><p class="pl">Koncentrat z ekstraktu zielonej herbaty</p><p>Czysty ekstrakt z herbaty z Uji w butelce z pompką. Do stosowania solo lub jako dodatek do kremu.</p>
           <div class="buy"><b>75 zł</b><button class="btn small" type="button" data-h="stocksolution">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="esencje">
-        <img src="img/p-moisture-lotion.jpg" alt="Wysoka butelka toniku na trawertynowym postumencie" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-moisture-lotion.jpg" alt="Wysoka butelka toniku na trawertynowym postumencie" loading="lazy" width="900" height="1125"></figure>
         <div><small>Esencje i lotiony</small><h3>Moisture Lotion with Green Tea</h3><p class="pl">Tonik nawilżający z zieloną herbatą</p><p>Pierwszy krok po myciu. Przywraca skórze komfort i przygotowuje ją na esencję i krem.</p>
           <div class="buy"><b>65 zł</b><button class="btn small" type="button" data-h="moisture-lotion">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="esencje">
-        <img src="img/p-mens-lotion.jpg" alt="Butelka męskiego toniku z czarną etykietą na mokrym bazalcie" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-mens-lotion.jpg" alt="Butelka męskiego toniku z czarną etykietą na mokrym bazalcie" loading="lazy" width="900" height="1125"></figure>
         <div><small>Esencje i lotiony</small><h3>Men&#x27;s Lotion with Green Tea</h3><p class="pl">Tonik dla mężczyzn z zieloną herbatą</p><p>Lekki tonik po goleniu i myciu. Nie zostawia lepkiej warstwy.</p>
           <div class="buy"><b>65 zł</b><button class="btn small" type="button" data-h="mens-lotion">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="esencje">
-        <img src="img/p-body-lotion.jpg" alt="Butelka balsamu do ciała na czarnym łupku" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-body-lotion.jpg" alt="Butelka balsamu do ciała na czarnym łupku" loading="lazy" width="900" height="1125"></figure>
         <div><small>Esencje i lotiony</small><h3>Body Lotion with Green Tea</h3><p class="pl">Balsam do ciała z zieloną herbatą</p><p>Szybko wchłaniający się balsam na co dzień, z ekstraktem z zielonej herbaty.</p>
           <div class="buy"><b>55 zł</b><button class="btn small" type="button" data-h="body-lotion">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="olejki">
-        <img src="img/p-squalane.jpg" alt="Butelka olejku skwalanowego w zielone paski na trawertynie" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-squalane.jpg" alt="Butelka olejku skwalanowego w zielone paski na trawertynie" loading="lazy" width="900" height="1125"></figure>
         <div><small>Olejki i maski</small><h3>Squalane Oil with Green Tea</h3><p class="pl">Olejek skwalanowy z zieloną herbatą</p><p>Lekki olejek do twarzy. Jedna, dwie krople na wilgotną skórę zamykają pielęgnację.</p>
           <div class="buy"><b>69 zł</b><button class="btn small" type="button" data-h="squalane">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="olejki">
-        <img src="img/p-oilcleansing.jpg" alt="Biała butelka olejku do demakijażu z pompką na mokrym bazalcie" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-oilcleansing.jpg" alt="Biała butelka olejku do demakijażu z pompką na mokrym bazalcie" loading="lazy" width="900" height="1125"></figure>
         <div><small>Olejki i maski</small><h3>Oil Cleansing with Green Tea</h3><p class="pl">Olejek do demakijażu z zieloną herbatą</p><p>Rozpuszcza makijaż i filtr przeciwsłoneczny. Zmywa się wodą, bez tłustej warstwy.</p>
           <div class="buy"><b>69 zł</b><button class="btn small" type="button" data-h="oilcleansing">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="olejki">
-        <img src="img/p-pack.jpg" alt="Zielona saszetka maseczki z herbaty na trawertynowym postumencie" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-pack.jpg" alt="Zielona saszetka maseczki z herbaty na trawertynowym postumencie" loading="lazy" width="900" height="1125"></figure>
         <div><small>Olejki i maski</small><h3>Green Tea Face Pack</h3><p class="pl">Maseczka do twarzy z zielonej herbaty</p><p>Sproszkowana maseczka do rozrobienia z wodą. Rytuał raz, dwa razy w tygodniu.</p>
           <div class="buy"><b>59 zł</b><button class="btn small" type="button" data-h="pack">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="suplementy">
-        <img src="img/p-lactoferrin.jpg" alt="Opakowanie i słoik suplementu z laktoferyną na mokrym bazalcie" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-lactoferrin.jpg" alt="Opakowanie i słoik suplementu z laktoferyną na mokrym bazalcie" loading="lazy" width="900" height="1125"></figure>
         <div><small>Suplementy</small><h3>Lactoferrin with Green Tea</h3><p class="pl">Laktoferyna z zieloną herbatą</p><p>Suplement diety w tabletkach. Uzupełnienie codziennej pielęgnacji od środka.</p>
           <div class="buy"><b>69 zł</b><button class="btn small" type="button" data-h="lactoferrin">Dodaj do koszyka</button></div></div>
       </article>
       <article class="product" data-g="suplementy">
-        <img src="img/p-phosphorus.jpg" alt="Pudełko suplementu z ampułkami i saszetkami na trawertynie" loading="lazy" width="900" height="1125">
+        <figure><img src="img/p-phosphorus.jpg" alt="Pudełko suplementu z ampułkami i saszetkami na trawertynie" loading="lazy" width="900" height="1125"></figure>
         <div><small>Suplementy</small><h3>Phosphorus with Green Tea</h3><p class="pl">Suplement z zieloną herbatą</p><p>Suplement diety w saszetkach i ampułkach z dodatkiem zielonej herbaty.</p>
           <div class="buy"><b>69 zł</b><button class="btn small" type="button" data-h="phosphorus">Dodaj do koszyka</button></div></div>
       </article>
