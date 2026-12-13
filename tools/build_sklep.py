@@ -4,8 +4,11 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 idx = open(f"{R}/index.html", encoding="utf-8").read()
 css = re.search(r"<style>(.*?)</style>", idx, re.S).group(1)
 fonts = "\n".join(re.findall(r'<link[^>]+fonts[^>]+>', idx))
-P = json.load(open(f"{R}/tools/produkty.json", encoding="utf-8"))
-G = [("wszystko", "Wszystko"), ("mydla", "Mydła"), ("kremy", "Kremy"), ("esencje", "Esencje i lotiony"), ("olejki", "Olejki i maski"), ("suplementy", "Suplementy")]
+ALL = json.load(open(f"{R}/tools/produkty.json", encoding="utf-8"))
+P = [p for p in ALL if p["g"] != "suplementy"]  # suplementy czekają na zdjęcia od producenta
+BY = {p["h"]: p for p in P}
+RIT = ["matcha-soap", "moisture-essence", "cream"]; KROK = ["Oczyść", "Nawilż", "Odżyw"]
+G = [("wszystko", "Wszystko"), ("mydla", "Mydła"), ("kremy", "Kremy"), ("esencje", "Esencje i lotiony"), ("olejki", "Olejki i maski")]
 GN = dict(G)
 e = html.escape
 cards = "\n".join(f'''      <article class="product" data-g="{p["g"]}">
@@ -13,6 +16,10 @@ cards = "\n".join(f'''      <article class="product" data-g="{p["g"]}">
         <div><small>{GN[p["g"]]}</small><h3>{e(p["n"])}</h3><p class="pl">{e(p["pl"])}</p><p>{e(p["d"])}</p>
           <div class="buy"><b>{p["c"]} zł</b><button class="btn small" type="button" data-h="{p["h"]}">Dodaj do koszyka</button></div></div>
       </article>''' for p in P)
+rit = "\n".join(f'''      <li><figure><img src="img/p-{h}.jpg" alt="{e(BY[h]["alt"])}" loading="lazy" width="900" height="1125"></figure>
+        <span class="no">Krok {i+1}</span><h3>{k}</h3><p>{e(BY[h]["n"])}</p></li>''' for i, (h, k) in enumerate(zip(RIT, KROK)))
+RITJS = json.dumps(RIT)
+ritsum = sum(BY[h]["c"] for h in RIT)
 filt = "\n".join(f'      <button type="button" class="chip{" on" if k=="wszystko" else ""}" data-f="{k}" aria-pressed="{"true" if k=="wszystko" else "false"}">{v}</button>' for k, v in G)
 extra = """
 /* sklep: jasna odsłona. Układ: szeroka siatka, zdjęcie na perłowym tle bez ramek, opis pod spodem jak w katalogu jubilera */
@@ -32,7 +39,7 @@ header{background:rgba(247,244,238,.94);backdrop-filter:blur(8px)}
 .btn{background:var(--ink);color:var(--paper);font-weight:600;letter-spacing:.04em}
 .btn:hover{filter:none;background:var(--gold)}
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.shophead{padding:84px 0 44px;text-align:center}
+.shophead{padding:84px 0 64px;text-align:center}
 .shophead .eyebrow{letter-spacing:.28em}
 .shophead h1{font-size:clamp(40px,5.6vw,76px);font-weight:500;max-width:14em;margin:18px auto 0}
 .shophead h1 em{font-style:italic;font-weight:500;color:var(--gold)}
@@ -63,6 +70,21 @@ header{background:rgba(247,244,238,.94);backdrop-filter:blur(8px)}
 .product .buy .btn:hover{background:var(--ink);color:var(--paper)}
 .cartbtn{border-radius:0;letter-spacing:.14em;text-transform:uppercase;font-size:13px !important}
 .cartbtn span{display:inline-block;min-width:22px;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:12px}
+.ritual{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:72px 0;margin-bottom:64px}
+.ritual .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.ritual h2{font-weight:500;margin-top:12px}
+.ritual .top p.sub{color:var(--muted);margin-top:10px;max-width:32em}
+.ritual .set{display:grid;justify-items:end;gap:12px}
+.ritual .set b{font-family:var(--display);font-size:34px;font-weight:600;line-height:1}
+.ritual .set b small{font-family:var(--body);font-size:14px;font-weight:500;color:var(--muted);margin-right:10px;letter-spacing:.04em}
+.ritual ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ritual li{display:grid;gap:6px;text-align:center}
+.ritual li figure{overflow:hidden;border-radius:2px;margin:0 0 12px}
+.ritual li img{width:100%;height:auto}
+.ritual .no{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.ritual li h3{font-size:30px;font-weight:600}
+.ritual li p{font-size:16px;color:var(--muted)}
+@media (max-width:700px){.ritual{padding:48px 0;margin-bottom:44px}.ritual ol{gap:10px}.ritual li h3{font-size:21px}.ritual li p{font-size:13px}.ritual .set{justify-items:start}}
 .tiktok{border-top:1px solid var(--line);background:var(--forest);padding:64px 0}
 .tiktok .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .tiktok h2{font-weight:500}
@@ -119,6 +141,22 @@ page = f"""<!DOCTYPE html>
   </div>
 </div>
 
+<div class="ritual">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="eyebrow">Rytuał z Uji</p>
+        <h2>Trzy kroki, rano i wieczorem</h2>
+        <p class="sub">Mydło, esencja i krem: pełna pielęgnacja twarzy w jednym zestawie.</p>
+      </div>
+      <div class="set"><b><small>Zestaw</small>{ritsum} zł</b><button class="btn small" type="button" id="zestaw">Dodaj zestaw do koszyka</button></div>
+    </div>
+    <ol>
+{rit}
+    </ol>
+  </div>
+</div>
+
 <div class="shop">
   <div class="wrap">
     <div class="chips" role="group" aria-label="Filtr kategorii">
@@ -172,6 +210,7 @@ function rys(){{
   $('#razem').textContent=s+' zł';$('#ile').textContent=n;
 }}
 document.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>{{k[b.dataset.h]=(k[b.dataset.h]||0)+1;rys();b.textContent='Dodano ✓';setTimeout(()=>b.textContent='Dodaj do koszyka',1200);}}));
+$('#zestaw').addEventListener('click',ev=>{{{RITJS}.forEach(h=>k[h]=(k[h]||0)+1);rys();ev.target.textContent='Dodano ✓';setTimeout(()=>ev.target.textContent='Dodaj zestaw do koszyka',1200);}});
 $('#koszyk').addEventListener('click',()=>{{rys();$('#okno').showModal();}});
 $('#zamknij').addEventListener('click',()=>$('#okno').close());
 $('#wyczysc').addEventListener('click',()=>{{for(const h in k)delete k[h];rys();}});

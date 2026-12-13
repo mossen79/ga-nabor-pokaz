@@ -185,7 +185,7 @@ header{background:rgba(247,244,238,.94);backdrop-filter:blur(8px)}
 .btn{background:var(--ink);color:var(--paper);font-weight:600;letter-spacing:.04em}
 .btn:hover{filter:none;background:var(--gold)}
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.shophead{padding:84px 0 44px;text-align:center}
+.shophead{padding:84px 0 64px;text-align:center}
 .shophead .eyebrow{letter-spacing:.28em}
 .shophead h1{font-size:clamp(40px,5.6vw,76px);font-weight:500;max-width:14em;margin:18px auto 0}
 .shophead h1 em{font-style:italic;font-weight:500;color:var(--gold)}
@@ -216,6 +216,21 @@ header{background:rgba(247,244,238,.94);backdrop-filter:blur(8px)}
 .product .buy .btn:hover{background:var(--ink);color:var(--paper)}
 .cartbtn{border-radius:0;letter-spacing:.14em;text-transform:uppercase;font-size:13px !important}
 .cartbtn span{display:inline-block;min-width:22px;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:12px}
+.ritual{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:72px 0;margin-bottom:64px}
+.ritual .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.ritual h2{font-weight:500;margin-top:12px}
+.ritual .top p.sub{color:var(--muted);margin-top:10px;max-width:32em}
+.ritual .set{display:grid;justify-items:end;gap:12px}
+.ritual .set b{font-family:var(--display);font-size:34px;font-weight:600;line-height:1}
+.ritual .set b small{font-family:var(--body);font-size:14px;font-weight:500;color:var(--muted);margin-right:10px;letter-spacing:.04em}
+.ritual ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ritual li{display:grid;gap:6px;text-align:center}
+.ritual li figure{overflow:hidden;border-radius:2px;margin:0 0 12px}
+.ritual li img{width:100%;height:auto}
+.ritual .no{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.ritual li h3{font-size:30px;font-weight:600}
+.ritual li p{font-size:16px;color:var(--muted)}
+@media (max-width:700px){.ritual{padding:48px 0;margin-bottom:44px}.ritual ol{gap:10px}.ritual li h3{font-size:21px}.ritual li p{font-size:13px}.ritual .set{justify-items:start}}
 .tiktok{border-top:1px solid var(--line);background:var(--forest);padding:64px 0}
 .tiktok .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .tiktok h2{font-weight:500}
@@ -250,7 +265,7 @@ dialog .btn{border-radius:0}
 <main>
 <div class="shophead">
   <div class="wrap">
-    <p class="eyebrow">Sklep · 16 produktów</p>
+    <p class="eyebrow">Sklep · 14 produktów</p>
     <h1 style="margin-top:18px">Pielęgnacja z <em>zielonej herbaty z Uji</em></h1>
     <p class="lead">Mydła, kremy, esencje i olejki G&amp;A Cosmetics. Każdy produkt powstaje w Japonii, z herbaty uprawianej w Uji pod Kioto.</p>
     <div class="rule"></div>
@@ -258,6 +273,27 @@ dialog .btn{border-radius:0}
       <img src="img/klaudia-hero.jpg" alt="Klaudia Kubisz">
       <div><b>Poleca Klaudia Kubisz</b><span>Dyrektor Generalna G&amp;A Cosmetics Polska</span></div>
     </div>
+  </div>
+</div>
+
+<div class="ritual">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="eyebrow">Rytuał z Uji</p>
+        <h2>Trzy kroki, rano i wieczorem</h2>
+        <p class="sub">Mydło, esencja i krem: pełna pielęgnacja twarzy w jednym zestawie.</p>
+      </div>
+      <div class="set"><b><small>Zestaw</small>199 zł</b><button class="btn small" type="button" id="zestaw">Dodaj zestaw do koszyka</button></div>
+    </div>
+    <ol>
+      <li><figure><img src="img/p-matcha-soap.jpg" alt="Mydło z matchy z kartonikiem na mokrym bazalcie" loading="lazy" width="900" height="1125"></figure>
+        <span class="no">Krok 1</span><h3>Oczyść</h3><p>Matcha Ceremonial Tea Soap</p></li>
+      <li><figure><img src="img/p-moisture-essence.jpg" alt="Butelka esencji z pompką na czarnym łupku" loading="lazy" width="900" height="1125"></figure>
+        <span class="no">Krok 2</span><h3>Nawilż</h3><p>Moisture Essence with Green Tea</p></li>
+      <li><figure><img src="img/p-cream.jpg" alt="Słoik i butelka kremu Catechin Cream na trawertynie" loading="lazy" width="900" height="1125"></figure>
+        <span class="no">Krok 3</span><h3>Odżyw</h3><p>Catechin Cream Uji no Hana</p></li>
+    </ol>
   </div>
 </div>
 
@@ -269,7 +305,6 @@ dialog .btn{border-radius:0}
       <button type="button" class="chip" data-f="kremy" aria-pressed="false">Kremy</button>
       <button type="button" class="chip" data-f="esencje" aria-pressed="false">Esencje i lotiony</button>
       <button type="button" class="chip" data-f="olejki" aria-pressed="false">Olejki i maski</button>
-      <button type="button" class="chip" data-f="suplementy" aria-pressed="false">Suplementy</button>
     </div>
     <div class="products" id="lista">
       <article class="product" data-g="mydla">
@@ -342,16 +377,6 @@ dialog .btn{border-radius:0}
         <div><small>Olejki i maski</small><h3>Green Tea Face Pack</h3><p class="pl">Maseczka do twarzy z zielonej herbaty</p><p>Sproszkowana maseczka do rozrobienia z wodą. Rytuał raz, dwa razy w tygodniu.</p>
           <div class="buy"><b>59 zł</b><button class="btn small" type="button" data-h="pack">Dodaj do koszyka</button></div></div>
       </article>
-      <article class="product" data-g="suplementy">
-        <figure><img src="img/p-lactoferrin.jpg" alt="Opakowanie i słoik suplementu z laktoferyną na mokrym bazalcie" loading="lazy" width="900" height="1125"></figure>
-        <div><small>Suplementy</small><h3>Lactoferrin with Green Tea</h3><p class="pl">Laktoferyna z zieloną herbatą</p><p>Suplement diety w tabletkach. Uzupełnienie codziennej pielęgnacji od środka.</p>
-          <div class="buy"><b>69 zł</b><button class="btn small" type="button" data-h="lactoferrin">Dodaj do koszyka</button></div></div>
-      </article>
-      <article class="product" data-g="suplementy">
-        <figure><img src="img/p-phosphorus.jpg" alt="Pudełko suplementu z ampułkami i saszetkami na trawertynie" loading="lazy" width="900" height="1125"></figure>
-        <div><small>Suplementy</small><h3>Phosphorus with Green Tea</h3><p class="pl">Suplement z zieloną herbatą</p><p>Suplement diety w saszetkach i ampułkach z dodatkiem zielonej herbaty.</p>
-          <div class="buy"><b>69 zł</b><button class="btn small" type="button" data-h="phosphorus">Dodaj do koszyka</button></div></div>
-      </article>
     </div>
   </div>
 </div>
@@ -387,7 +412,7 @@ dialog .btn{border-radius:0}
 </dialog>
 
 <script>
-const P={"matcha-soap": ["Matcha Ceremonial Tea Soap", 45], "gyokuro-soap": ["Gyokuro Green Tea Soap", 45], "kakinouruoi-soap": ["Kaki no Uruoi Moisturizing Soap", 45], "baby-soap": ["Baby Green Tea Soap", 45], "cream": ["Catechin Cream Uji no Hana", 79], "moisture-cream": ["Moisture Cream with Green Tea", 79], "moisture-essence": ["Moisture Essence with Green Tea", 75], "stocksolution": ["Green Tea Stock Solution", 75], "moisture-lotion": ["Moisture Lotion with Green Tea", 65], "mens-lotion": ["Men's Lotion with Green Tea", 65], "body-lotion": ["Body Lotion with Green Tea", 55], "squalane": ["Squalane Oil with Green Tea", 69], "oilcleansing": ["Oil Cleansing with Green Tea", 69], "pack": ["Green Tea Face Pack", 59], "lactoferrin": ["Lactoferrin with Green Tea", 69], "phosphorus": ["Phosphorus with Green Tea", 69]};
+const P={"matcha-soap": ["Matcha Ceremonial Tea Soap", 45], "gyokuro-soap": ["Gyokuro Green Tea Soap", 45], "kakinouruoi-soap": ["Kaki no Uruoi Moisturizing Soap", 45], "baby-soap": ["Baby Green Tea Soap", 45], "cream": ["Catechin Cream Uji no Hana", 79], "moisture-cream": ["Moisture Cream with Green Tea", 79], "moisture-essence": ["Moisture Essence with Green Tea", 75], "stocksolution": ["Green Tea Stock Solution", 75], "moisture-lotion": ["Moisture Lotion with Green Tea", 65], "mens-lotion": ["Men's Lotion with Green Tea", 65], "body-lotion": ["Body Lotion with Green Tea", 55], "squalane": ["Squalane Oil with Green Tea", 69], "oilcleansing": ["Oil Cleansing with Green Tea", 69], "pack": ["Green Tea Face Pack", 59]};
 const k={};const $=s=>document.querySelector(s);
 function rys(){
   const e=Object.entries(k);let s=0,n=0;
@@ -398,6 +423,7 @@ function rys(){
   $('#razem').textContent=s+' zł';$('#ile').textContent=n;
 }
 document.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>{k[b.dataset.h]=(k[b.dataset.h]||0)+1;rys();b.textContent='Dodano ✓';setTimeout(()=>b.textContent='Dodaj do koszyka',1200);}));
+$('#zestaw').addEventListener('click',ev=>{["matcha-soap", "moisture-essence", "cream"].forEach(h=>k[h]=(k[h]||0)+1);rys();ev.target.textContent='Dodano ✓';setTimeout(()=>ev.target.textContent='Dodaj zestaw do koszyka',1200);});
 $('#koszyk').addEventListener('click',()=>{rys();$('#okno').showModal();});
 $('#zamknij').addEventListener('click',()=>$('#okno').close());
 $('#wyczysc').addEventListener('click',()=>{for(const h in k)delete k[h];rys();});
